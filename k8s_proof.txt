@@ -1,0 +1,45 @@
+--- Task 1: nodeName Pod ---
+NAME            READY   STATUS    RESTARTS   AGE     IP              NODE       NOMINATED NODE   READINESS GATES
+static-pinned   1/1     Running   0          7m29s   10.244.120.67   minikube   <none>           <none>
+
+--- Task 2: NodeSelector & Pending Status ---
+NAME            READY   STATUS    RESTARTS   AGE    IP              NODE       NOMINATED NODE   READINESS GATES
+selector-demo   1/1     Running   0          114m   10.244.120.68   minikube   <none>           <none>
+NAME               READY   STATUS    RESTARTS   AGE
+pending-selector   0/1     Pending   0          88s
+
+--- Task 3: NoExecute Eviction Proof ---
+
+--- Task 4: Node Affinity Verification ---
+NAME            READY   STATUS    RESTARTS   AGE   IP             NODE           NOMINATED NODE   READINESS GATES
+affinity-demo   1/1     Running   0          25m   10.244.151.3   minikube-m03   <none>           <none>
+Name:             affinity-demo
+Namespace:        default
+Priority:         0
+Service Account:  default
+Node:             minikube-m03/192.168.58.4
+Start Time:       Fri, 03 Apr 2026 15:15:28 +0200
+--
+  Normal  Scheduled  46m   default-scheduler  Successfully assigned default/affinity-demo to minikube-m03
+  Normal  Pulling    46m   kubelet            spec.containers{nginx}: Pulling image "nginx:latest"
+  Normal  Pulled     46m   kubelet            spec.containers{nginx}: Successfully pulled image "nginx:latest" in 1.778s (1.778s including waiting). Image size: 160931444 bytes.
+  Normal  Created    46m   kubelet            spec.containers{nginx}: Created container: nginx
+  Normal  Started    46m   kubelet            spec.containers{nginx}: Started container nginx
+
+--- Task 5: QoS Classes Verification ---
+besteffort-pod	BestEffort
+burstable-pod	Burstable
+guaranteed-pod	Guaranteed
+
+--- Task 6: DaemonSet Verification ---
+NAME           DESIRED   CURRENT   READY   UP-TO-DATE   AVAILABLE   NODE SELECTOR   AGE
+node-monitor   3         3         3       3            3           <none>          3m17s
+node-monitor-czqvw   1/1     Running   0          3m24s   10.244.120.84    minikube       <none>           <none>
+node-monitor-gnsgf   1/1     Running   0          3m24s   10.244.151.7     minikube-m03   <none>           <none>
+node-monitor-gw2lx   1/1     Running   0          3m24s   10.244.205.193   minikube-m02   <none>           <none>
+
+--- Task 7: Static Pod Proof ---
+-After creation Static POD and Before Deleteing-
+static-nginx-minikube   1/1     Running   0          102s   10.244.120.86    minikube       <none>           <none>
+
+-After Delete "Nothing Showing"
